@@ -75,11 +75,9 @@
     text-transform: uppercase;
     color: var(--muted);
   }
-  .panel-head { display: flex; justify-content: space-between; align-items: baseline; }
 
   /* Inputs */
   .field { margin-bottom: 14px; }
-  .field:last-child { margin-bottom: 0; }
   .field label { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 5px; }
   .input-wrap { position: relative; }
   .input-wrap input {
@@ -113,15 +111,19 @@
   .field.invalid .hint { display: none; }
 
   .reset {
+    margin-top: 18px;
     font: inherit;
-    font-size: 13.5px;
+    font-size: 14px;
+    font-weight: 600;
     color: var(--accent);
-    background: none;
-    border: 0;
-    padding: 0;
+    background: #fff;
+    border: 1px solid #b6d7df;
+    border-radius: 6px;
+    padding: 8px 20px;
     cursor: pointer;
   }
-  .reset:hover { text-decoration: underline; }
+  .reset:hover { background: var(--accent-soft); }
+  .reset:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(14, 116, 144, .2); }
 
   /* Results */
   .main-result {
@@ -196,10 +198,7 @@
 <div class="page">
   <div class="grid">
     <section class="panel" aria-labelledby="inputs-title">
-      <div class="panel-head">
-        <h2 id="inputs-title">ECG inputs</h2>
-        <button type="button" class="reset" id="reset">Clear all</button>
-      </div>
+      <h2 id="inputs-title">ECG inputs</h2>
 
       <div class="field" id="f-QT">
         <label for="QT">QT interval</label>
@@ -228,6 +227,8 @@
         <div class="hint" id="TPROG-hint">Use a negative value for pre-treatment (baseline) ECGs.</div>
         <div class="error" id="TPROG-err">Enter the time in weeks.</div>
       </div>
+
+      <button type="button" class="reset" id="reset">Reset</button>
     </section>
 
     <section class="panel results is-empty" id="results" aria-labelledby="results-title" aria-live="polite">
